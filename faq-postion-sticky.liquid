@@ -1,0 +1,717 @@
+{% style %}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.50 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.50 | round: 0 }}px;
+  }
+
+  @media screen and (min-width: 750px) {
+    .footer {
+      margin-top: {{ section.settings.margin_top }}px;
+    }
+
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+.faq_area {
+  position:relative;
+}
+@media (max-width: 991px) {
+  .faq_area {
+    /* padding: 80px 0px; */
+  }
+  .faq_area .flow_title{
+    text-align: center;
+  }
+}
+
+.faq-area-section {
+  --fo-dark: {{ section.settings.fo_dark_color }};
+  --fo-hover: {{ section.settings.fo_hover_color }};
+  --faq-btn-bg-color: {{ section.settings.faq_btn_bg_color }};
+  --faq-btn-text-color: {{ section.settings.faq_btn_text_color }};
+  --faq-btn-hover-bg-color: {{ section.settings.faq_btn_hover_bg_color }};
+  --faq-btn-hover-border-gradient-start: {{ section.settings.faq_btn_hover_border_gradient_start }};
+  --faq-btn-hover-border-gradient-end: {{ section.settings.faq_btn_hover_border_gradient_end }};
+  --faq-btn-hover-text-color: {{ section.settings.faq_btn_hover_text_color }};
+  --accordion-item-bg-color: {{ section.settings.accordion_item_bg_color }};
+  --accordion-item-border-gradient-start: {{ section.settings.accordion_item_border_gradient_start }};
+  --accordion-item-border-gradient-end: {{ section.settings.accordion_item_border_gradient_end }};
+  --accordion-button-text-color: var(--fo-dark);
+  --accordion-number-color: {{ section.settings.accordion_number_color }};
+  --accordion-active-gradient-start: {{ section.settings.accordion_active_gradient_start }};
+  --accordion-active-gradient-end: {{ section.settings.accordion_active_gradient_end }};
+  --accordion-active-button-text-color: {{ section.settings.accordion_active_button_text_color }};
+  --accordion-active-icon-color: {{ section.settings.accordion_active_icon_color }};
+  --accordion-active-number-color: {{ section.settings.accordion_active_number_color }};
+  --accordion-body-text-color: {{ section.settings.accordion_body_text_color }};
+}
+
+.faq_area .flow_title {
+  color: var(--fo-dark);
+}
+
+.faq_area .theme_btn {
+  margin-top: 40px;
+  background: var(--faq-btn-bg-color);
+  color: var(--faq-btn-text-color);
+  border: 1px solid transparent;
+  border-radius: 16px;
+}
+.faq_area .theme_btn svg path {
+  stroke: var(--faq-btn-text-color);
+}
+
+@media (max-width: 991px) {
+  .faq_area .theme_btn {
+    margin-top: 0;
+    margin-bottom: 25px;
+  }
+}
+
+.faq_area .theme_btn:hover {
+  background: linear-gradient(var(--faq-btn-hover-bg-color), var(--faq-btn-hover-bg-color)) padding-box, linear-gradient(to right, var(--faq-btn-hover-border-gradient-start), var(--faq-btn-hover-border-gradient-end)) border-box;
+  border: 1px solid transparent;
+  color: var(--faq-btn-hover-text-color);
+  box-shadow: 0px 13px 60px -20px var(--fo-hover);
+}
+.faq_area .theme_btn:hover svg path {
+  stroke: var(--faq-btn-hover-text-color);
+}
+
+.faq_area .accordion .accordion-item {
+  margin-bottom: 30px;
+  background: linear-gradient(var(--accordion-item-bg-color), var(--accordion-item-bg-color)) padding-box, linear-gradient(to right, var(--accordion-item-border-gradient-start), var(--accordion-item-border-gradient-end)) border-box;
+  border-radius: 16px;
+  border: 1px solid #7C90FF;
+  transition: all 0.2s linear;
+  padding-bottom: 12px;
+}
+.faq_area .accordion .accordion-item.active {
+  background: linear-gradient(90deg, var(--accordion-active-gradient-start) 0%, var(--accordion-active-gradient-end) 100%) padding-box, linear-gradient(to right, var(--accordion-item-border-gradient-start), var(--accordion-item-border-gradient-end)) border-box;
+}
+.faq_area .accordion .accordion-item.active button {
+  color: var(--accordion-active-button-text-color);
+}
+.faq_area .accordion .accordion-item.active .number {
+  color: var(--accordion-active-number-color);
+  opacity: 1;
+}
+.faq_area .accordion .accordion-item button {
+  background: transparent;
+  border: 0px;
+  font-size: 20px;
+  line-height: 30px;
+  color: var(--accordion-button-text-color);
+  font-family: var(--fo-Poppins);
+  font-weight: 600;
+  padding: 25px 25px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+.faq_area .accordion .accordion-item button .number {
+  font-weight: 700;
+  color: var(--accordion-number-color);
+  opacity: 0.5;
+  margin-right: 7px;
+  flex-shrink: 0;
+}
+.faq_area .accordion .accordion-item button .question-text {
+  flex-grow: 1;
+}
+.faq_area .accordion .accordion-item button .accordion-svg-icon {
+  margin-left: 15px;
+  transition: transform 0.2s linear;
+  flex-shrink: 0;
+  color: var(--accordion-button-icon-color);
+}
+.faq_area .accordion .accordion-item.active button .accordion-svg-icon {
+  color: var(--accordion-active-icon-color);
+}
+.faq_area .accordion .accordion-item button[aria-expanded="true"] .accordion-svg-icon {
+  transform: rotate(180deg);
+}
+.faq_area .accordion .accordion-item button[aria-expanded="false"] .accordion-svg-icon {
+  transform: rotate(0deg);
+}
+
+.faq_area .accordion .accordion-item .accordion-body {
+  border: 0px;
+  font-size: 18px;
+  line-height: 27px;
+  font-family: var(--fo-Inter);
+  padding: 0px 25px 14px;
+  color: var(--accordion-body-text-color);
+}
+
+.theme_btn {
+  font-size: 18px;
+  font-weight: 600;
+  border-radius: 16px;
+  letter-spacing: -0.2px;
+  padding: 14px 24px;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s linear;
+  text-align: center;
+  white-space: nowrap;
+}
+.theme_btn svg {
+  margin-left: 6px;
+  transition: all 0.2s linear;
+}
+.theme_btn:hover svg {
+  transform: rotate(45deg);
+}
+.theme_btn svg path {
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.accordion-button:not(.collapsed) {
+  box-shadow: none;
+}
+.accordion-button::after {
+  display: none;
+}
+.accordion-button:focus {
+    box-shadow: 0 0 0 0 rgba(13,110,253,.25);
+}
+
+@media (min-width: 992px) {
+  .faq_area .row {
+    display: flex; /* Make the row a flex container */
+    align-items: flex-start; /* Aligns items to the start, but allows columns to stretch if content makes them */
+  }
+  .faq_area .col-lg-5 {
+    position: relative; /* Essential for absolute positioning of its child (sticky-wrap) */
+  }
+}
+
+
+
+
+@media (max-width: 768px) {
+  .flow_title {
+  margin: 0 auto 30px;
+}
+.faq_area .accordion .accordion-item button {
+    font-size: 16px;
+    line-height: 26px;
+    padding: 14px 14px 10px;
+}
+.faq_area .accordion .accordion-item .accordion-body {
+    border: 0px;
+    font-size: 14px;
+    line-height: 22px;
+    font-family: var(--fo-Inter);
+    padding: 0px 16px 12px;
+    color: var(--accordion-body-text-color);
+}
+.faq_area .accordion .accordion-item {
+    margin-bottom: 16px;
+    padding-bottom: 0;
+
+}
+}
+
+{% endstyle %} 
+
+
+{% comment %} <section class="faq_area faq-area-section section-{{ section.id }}-padding">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-5">
+        {% if section.settings.main_title != blank %}
+          <div class="flow_title">{{ section.settings.main_title | escape }}</div>
+        {% else %}
+          <div class="flow_title">Frequently Asked Questions</div>
+        {% endif %}
+        <a href="{{ section.settings.button_url }}" class="theme_btn d-none d-lg-inline-block">
+          {{ section.settings.button_text | default: 'Yes, I’m Ready for Clarity' | escape }}
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M1 11L11 1M11 1H1M11 1V11" stroke="currentColor"/>
+          </svg>
+        </a>
+      </div>
+      <div class="col-lg-7">
+        <div class="accordion" id="accordionExample-{{ section.id }}">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'faq_item' %}
+                <div class="accordion-item {% if forloop.index == 2 %}active{% endif %}" {{ block.shopify_attributes }}>
+                  <h2 class="accordion-header" id="heading-{{ section.id }}-{{ forloop.index }}">
+                    <button class="accordion-button {% if forloop.index != 2 %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ section.id }}-{{ forloop.index }}" aria-expanded="{% if forloop.index == 2 %}true{% else %}false{% endif %}" aria-controls="collapse-{{ section.id }}-{{ forloop.index }}">
+                     <div class="number">{{ forloop.index | format: "%02d" }}</div>
+                      <span class="question-text">{{ block.settings.question | escape }}</span>
+                      <svg class="accordion-svg-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </h2>
+                  <div id="collapse-{{ section.id }}-{{ forloop.index }}" class="accordion-collapse collapse {% if forloop.index == 2 %}show{% endif %}" data-bs-parent="#accordionExample-{{ section.id }}">
+                    <div class="accordion-body">
+                      {{ block.settings.answer }}
+                    </div>
+                  </div>
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+        <a href="{{ section.settings.button_url }}" class="theme_btn d-block d-lg-none">
+          {{ section.settings.button_text | default: 'Yes, I’m Ready for Clarity' | escape }}
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M1 11L11 1M11 1H1M11 1V11" stroke="currentColor"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section> {% endcomment %}
+
+
+<section class="faq_area faq-area-section section-{{ section.id }}-padding">
+  <div class="container">
+    <div class="row">
+
+      <div class="col-lg-5">
+        <div id="faq-sticky-{{ section.id }}" class="faq-sticky-wrap">
+          {% if section.settings.main_title != blank %}
+            <div class="flow_title">{{ section.settings.main_title | escape }}</div>
+          {% else %}
+            <div class="flow_title">Frequently Asked Questions</div>
+          {% endif %}
+          <a href="{{ section.settings.button_url }}" class="theme_btn d-lg-inline-block">
+            {{ section.settings.button_text | default: "Yes, I’m Ready for Clarity" | escape }}
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+              <path d="M1 11L11 1M11 1H1M11 1V11" stroke="currentColor"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Scrollable FAQ Accordion -->
+      <div class="col-lg-7">
+        <div class="accordion" id="accordionExample-{{ section.id }}">
+          {% for block in section.blocks %}
+            {% case block.type %}
+              {% when 'faq_item' %}
+                <div class="accordion-item {% if forloop.index == 2 %}active{% endif %}" {{ block.shopify_attributes }}>
+                  <h2 class="accordion-header" id="heading-{{ section.id }}-{{ forloop.index }}">
+                    <button class="accordion-button {% if forloop.index != 2 %}collapsed{% endif %}" 
+                            type="button" 
+                            data-bs-toggle="collapse" 
+                            data-bs-target="#collapse-{{ section.id }}-{{ forloop.index }}" 
+                            aria-expanded="{% if forloop.index == 2 %}true{% else %}false{% endif %}" 
+                            aria-controls="collapse-{{ section.id }}-{{ forloop.index }}">
+                      <div class="number">{{ forloop.index | format: "%02d" }}</div>
+                      <span class="question-text">{{ block.settings.question | escape }}</span>
+                      <svg class="accordion-svg-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none">
+                        <path d="M6 9L12 15L18 9" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                      </svg>
+                    </button>
+                  </h2>
+                  <div id="collapse-{{ section.id }}-{{ forloop.index }}" 
+                       class="accordion-collapse collapse {% if forloop.index == 2 %}show{% endif %}" 
+                       data-bs-parent="#accordionExample-{{ section.id }}">
+                    <div class="accordion-body">
+                      {{ block.settings.answer }}
+                    </div>
+                  </div>
+                </div>
+            {% endcase %}
+          {% endfor %}
+        </div>
+        <a href="{{ section.settings.button_url }}" class="theme_btn d-block d-lg-none">
+          {{ section.settings.button_text | default: 'Yes, I’m Ready for Clarity' | escape }}
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path d="M1 11L11 1M11 1H1M11 1V11" stroke="currentColor"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+{% comment %} <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const accordion = document.querySelector("#accordionExample-{{ section.id }}");
+  if (accordion) {
+    accordion.addEventListener("show.bs.collapse", function (event) {
+      accordion.querySelectorAll(".accordion-item").forEach(item => item.classList.remove("active"));
+      event.target.closest(".accordion-item").classList.add("active");
+    });
+    accordion.addEventListener("hide.bs.collapse", function (event) {
+      event.target.closest(".accordion-item").classList.remove("active");
+    });
+  }
+});
+
+</script>
+{% endcomment %}
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const accordion = document.querySelector("#accordionExample-{{ section.id }}");
+  if (accordion) {
+    accordion.addEventListener("show.bs.collapse", function (event) {
+      accordion.querySelectorAll(".accordion-item").forEach(item => item.classList.remove("active"));
+      event.target.closest(".accordion-item").classList.add("active");
+      // Recalculate sticky positions after an accordion opens/closes
+      if (typeof updateStickyPosition === 'function') {
+        setTimeout(updateStickyPosition, 150); // Small delay to allow collapse transition
+      }
+    });
+    accordion.addEventListener("hide.bs.collapse", function (event) {
+      event.target.closest(".accordion-item").classList.remove("active");
+      // Recalculate sticky positions after an accordion opens/closes
+      if (typeof updateStickyPosition === 'function') {
+        setTimeout(updateStickyPosition, 150); // Small delay to allow collapse transition
+      }
+    });
+  }
+
+  // BEGIN - Optimized Sticky Logic for FAQ Title and Button
+  // Only apply on screens 992px and wider
+  if (!window.matchMedia('(min-width: 992px)').matches) return;
+
+  const stickyElement = document.querySelector('#faq-sticky-{{ section.id }}'); // The div containing title and button
+  const stickyContainer = document.querySelector('.faq_area.section-{{ section.id }}-padding'); // The entire FAQ section
+  const parentColumn = stickyElement.closest('.col-lg-5'); // The Bootstrap column that directly contains the stickyElement
+
+  if (!stickyElement || !stickyContainer || !parentColumn) {
+    console.warn("Sticky elements, containers, or parent column not found for section-{{ section.id }}. Sticky effect may not apply.");
+    return;
+  }
+
+  const topOffset = 100; // Adjust this value if you have a fixed header or need more/less space
+  let animationFrameId = null;
+
+  function calculateAndApplySticky() {
+    if (animationFrameId) {
+      cancelAnimationFrame(animationFrameId);
+    }
+
+    animationFrameId = requestAnimationFrame(() => {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const stickyElementHeight = stickyElement.offsetHeight; // Use offsetHeight for total height
+      const parentColumnRect = parentColumn.getBoundingClientRect();
+      const containerRect = stickyContainer.getBoundingClientRect();
+
+      // The point in document scroll where the sticky element should start fixing
+      const stickyStartPoint = scrollY + parentColumnRect.top;
+      // The point in document scroll where the bottom of the sticky element aligns with the bottom of the FAQ container
+      const stickyEndPoint = (scrollY + containerRect.bottom) - stickyElementHeight - topOffset; // Added topOffset here
+
+      if (scrollY + topOffset >= stickyStartPoint && scrollY + topOffset < stickyEndPoint) {
+        // Sticky (fixed position relative to viewport)
+        if (stickyElement.style.position !== 'fixed') {
+          stickyElement.style.position = 'fixed';
+          stickyElement.style.top = topOffset + 'px';
+          // Set left and width dynamically based on the parent column's current position/size
+          stickyElement.style.left = parentColumnRect.left + 'px';
+          stickyElement.style.width = parentColumnRect.width + 'px';
+          stickyElement.style.bottom = ''; // Clear bottom if it was absolute
+          stickyElement.style.zIndex = '10'; // Ensure it's above other content
+        }
+      } else if (scrollY + topOffset >= stickyEndPoint) {
+        // Reached the bottom of the sticky container, revert to absolute to stop
+        // Position absolutely within its parentColumn
+        if (stickyElement.style.position !== 'absolute') {
+          stickyElement.style.position = 'absolute';
+          // Calculate top relative to its parent column to make it appear at the bottom
+          // parentColumn.offsetHeight now correctly reflects the height of the entire FAQ section
+          stickyElement.style.top = (parentColumn.offsetHeight - stickyElementHeight) + 'px';
+          stickyElement.style.left = '0px'; // Absolute left within parentColumn
+          stickyElement.style.width = '100%'; // Absolute width within parentColumn
+          stickyElement.style.bottom = ''; // Clear bottom for explicit top setting
+          stickyElement.style.zIndex = '10';
+        }
+      } else {
+        // Not sticky, revert to default flow
+        if (stickyElement.style.position !== '') {
+          stickyElement.style.position = '';
+          stickyElement.style.top = '';
+          stickyElement.style.left = '';
+          stickyElement.style.width = '';
+          stickyElement.style.bottom = '';
+          stickyElement.style.zIndex = '';
+        }
+      }
+    });
+  }
+
+  // Define updateStickyPosition globally so accordion listeners can call it
+  window.updateStickyPosition = calculateAndApplySticky;
+
+  // Initial call and event listeners
+  calculateAndApplySticky(); // Set initial position
+  window.addEventListener('scroll', calculateAndApplySticky);
+  window.addEventListener('resize', () => {
+    // On resize, clear inline styles and then recompute to avoid stale values
+    // This is crucial for fixing alignment issues after browser resize
+    stickyElement.style.position = '';
+    stickyElement.style.top = '';
+    stickyElement.style.left = '';
+    stickyElement.style.width = '';
+    stickyElement.style.bottom = '';
+    stickyElement.style.zIndex = '';
+    calculateAndApplySticky();
+  });
+});
+// END - Optimized Sticky Logic
+</script>
+
+
+
+{% schema %}
+{
+  "name": "FAQ Area",
+  "tag": "section",
+  "class": "faq-area-section",
+  "settings": [
+          {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    },
+    {
+      "type": "text",
+      "id": "main_title",
+      "label": "Section Title",
+      "default": "Frequently Asked Questions"
+    },
+    {
+      "type": "header",
+      "content": "Global Theme Colors (for inheritance)"
+    },
+    {
+      "type": "color",
+      "id": "fo_dark_color",
+      "label": "Global Dark Color (--fo-dark)",
+      "default": "#181818"
+    },
+    {
+      "type": "color",
+      "id": "fo_hover_color",
+      "label": "Global Hover Color (--fo-hover)",
+      "default": "#FF4A8E"
+    },
+    {
+      "type": "header",
+      "content": "Button Styles"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Text",
+      "default": "Yes, I’m Ready for Clarity"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "color",
+      "id": "faq_btn_bg_color",
+      "label": "Button Background Color (Initial)",
+      "default": "#FF4A8E",
+      "info": "Solid background color for the button, as seen in the image."
+    },
+    {
+      "type": "color",
+      "id": "faq_btn_text_color",
+      "label": "Button Text & Icon Color (Initial)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "faq_btn_hover_bg_color",
+      "label": "Button Hover Background Color",
+      "default": "#F8F3FD",
+      "info": "Solid background color for the button on hover."
+    },
+    {
+      "type": "color",
+      "id": "faq_btn_hover_border_gradient_start",
+      "label": "Button Hover Border Gradient Start",
+      "default": "#7655B4",
+      "info": "Start color for the gradient border on hover."
+    },
+    {
+      "type": "color",
+      "id": "faq_btn_hover_border_gradient_end",
+      "label": "Button Hover Border Gradient End",
+      "default": "#FF4A8E",
+      "info": "End color for the gradient border on hover."
+    },
+    {
+      "type": "color",
+      "id": "faq_btn_hover_text_color",
+      "label": "Button Hover Text & Icon Color",
+      "default": "#181818"
+    },
+    {
+      "type": "header",
+      "content": "Accordion Item Colors (Default State)"
+    },
+    {
+      "type": "color",
+      "id": "accordion_item_bg_color",
+      "label": "Item Background Color",
+      "default": "#FFF5FA"
+    },
+    {
+      "type": "color",
+      "id": "accordion_item_border_gradient_start",
+      "label": "Item Border Gradient Start",
+      "default": "#7655B4"
+    },
+    {
+      "type": "color",
+      "id": "accordion_item_border_gradient_end",
+      "label": "Item Border Gradient End",
+      "default": "#FF4A8E"
+    },
+    {
+      "type": "color",
+      "id": "accordion_button_text_color",
+      "label": "Button Text Color",
+      "default": "#181818",
+      "info": "Uses --fo-dark by default."
+    },
+    {
+      "type": "color",
+      "id": "accordion_button_icon_color",
+      "label": "Button Icon Color",
+      "default": "#FF4A8E",
+      "info": "Icon color when accordion is collapsed."
+    },
+    {
+      "type": "color",
+      "id": "accordion_number_color",
+      "label": "Number Text Color",
+      "default": "#6B7280",
+      "info": "Default color for the number (e.g., '01')."
+    },
+    {
+      "type": "header",
+      "content": "Accordion Item Colors (Active State)"
+    },
+    {
+      "type": "color",
+      "id": "accordion_active_gradient_start",
+      "label": "Active Background Gradient Start",
+      "default": "#7655B4",
+      "info": "Start color for the active accordion item's background. Defaults to match screenshot."
+    },
+    {
+      "type": "color",
+      "id": "accordion_active_gradient_end",
+      "label": "Active Background Gradient End",
+      "default": "#FF4A8E",
+      "info": "End color for the active accordion item's background. Defaults to match screenshot."
+    },
+    {
+      "type": "color",
+      "id": "accordion_active_button_text_color",
+      "label": "Active Button Text Color",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "accordion_active_icon_color",
+      "label": "Active Button Icon Color",
+      "default": "#ffffff",
+      "info": "Icon color when accordion is expanded."
+    },
+    {
+      "type": "color",
+      "id": "accordion_active_number_color",
+      "label": "Active Number Text Color",
+      "default": "#ffffff",
+      "info": "Color for the number (e.g., '02') when accordion is active. Opacity is 100%."
+    },
+    {
+      "type": "color",
+      "id": "accordion_body_text_color",
+      "label": "Accordion Body Text Color (when active)",
+      "default": "#ffffff",
+      "info": "Text color for the content inside an active accordion item. Defaults to match screenshot."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq_item",
+      "name": "FAQ Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "When will I feel results?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Answer",
+          "default": "<p>Most women begin noticing clearer mornings and steadier energy within the first 1–2 weeks of consistent use. Memory, focus, and mood improvements typically build over 4–6 weeks as Flowfuel helps restore natural nitric oxide levels and support healthy blood flow. Like any supplement, results vary by individual body chemistry and lifestyle, but the benefits grow stronger the longer you stay consistent.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ Area",
+      "category": "Content",
+      "blocks": [
+        {
+          "type": "faq_item"
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Is Flowfuel safe with menopause?",
+            "answer": "<p>Yes, Flowfuel is specifically formulated to support women during menopause. Its ingredients are chosen for their safety and efficacy in addressing common menopause-related symptoms like brain fog, low energy, and mood changes. Always consult with your healthcare provider before starting any new supplement, especially if you have underlying health conditions or are taking other medications.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "Does it replace HRT?",
+            "answer": "<p>No, Flowfuel is a dietary supplement designed to support the body's natural processes, particularly nitric oxide production and blood flow. It is not intended to replace Hormone Replacement Therapy (HRT). If you are considering HRT or currently on it, please consult your doctor to determine the best approach for your health needs.</p>"
+          }
+        },
+        {
+          "type": "faq_item",
+          "settings": {
+            "question": "What if it doesn’t work for me?",
+            "answer": "<p>We stand by Flowfuel with a 90-day satisfaction guarantee. If you don't experience the desired results, you can return your purchase within 90 days for a full refund. We encourage you to give Flowfuel a consistent try, as benefits often build over several weeks.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}}
