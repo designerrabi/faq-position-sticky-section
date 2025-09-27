@@ -218,6 +218,19 @@
 }
 }
 
+
+/* Make column the sticky container */
+.faq_area .col-lg-5 {
+  position: relative; /* ensures sticky respects this boundary */
+}
+
+/* Sticky behavior */
+.faq-sticky-wrap {
+  position: sticky;
+  top: 100px; /* adjust depending on your header height */
+  z-index: 10;
+}
+
 {% endstyle %} 
 
 
@@ -355,7 +368,7 @@ document.addEventListener("DOMContentLoaded", function () {
 {% endcomment %}
 
 
-<script>
+{% comment %} <script>
 document.addEventListener("DOMContentLoaded", function () {
   const accordion = document.querySelector("#accordionExample-{{ section.id }}");
   if (accordion) {
@@ -414,7 +427,7 @@ document.addEventListener("DOMContentLoaded", function () {
           stickyElement.style.position = 'fixed';
           stickyElement.style.top = topOffset + 'px';
           // Set left and width dynamically based on the parent column's current position/size
-          stickyElement.style.left = parentColumnRect.left + 'px';
+          {% comment %} stickyElement.style.left = parentColumnRect.left + 'px'; {% endcomment %}
           stickyElement.style.width = parentColumnRect.width + 'px';
           stickyElement.style.bottom = ''; // Clear bottom if it was absolute
           stickyElement.style.zIndex = '10'; // Ensure it's above other content
@@ -427,7 +440,7 @@ document.addEventListener("DOMContentLoaded", function () {
           // Calculate top relative to its parent column to make it appear at the bottom
           // parentColumn.offsetHeight now correctly reflects the height of the entire FAQ section
           stickyElement.style.top = (parentColumn.offsetHeight - stickyElementHeight) + 'px';
-          stickyElement.style.left = '0px'; // Absolute left within parentColumn
+          {% comment %} stickyElement.style.left = '0px'; // Absolute left within parentColumn {% endcomment %}
           stickyElement.style.width = '100%'; // Absolute width within parentColumn
           stickyElement.style.bottom = ''; // Clear bottom for explicit top setting
           stickyElement.style.zIndex = '10';
@@ -465,7 +478,85 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 });
 // END - Optimized Sticky Logic
+</script> {% endcomment %}
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const accordion = document.querySelector("#accordionExample-{{ section.id }}");
+  if (accordion) {
+    accordion.addEventListener("show.bs.collapse", function (event) {
+      accordion.querySelectorAll(".accordion-item").forEach(item => item.classList.remove("active"));
+      event.target.closest(".accordion-item").classList.add("active");
+      if (typeof updateStickyPosition === 'function') {
+        setTimeout(updateStickyPosition, 150);
+      }
+    });
+    accordion.addEventListener("hide.bs.collapse", function (event) {
+      event.target.closest(".accordion-item").classList.remove("active");
+      if (typeof updateStickyPosition === 'function') {
+        setTimeout(updateStickyPosition, 150);
+      }
+    });
+  }
+
+  if (!window.matchMedia('(min-width: 992px)').matches) return;
+
+  const stickyElement = document.querySelector('#faq-sticky-{{ section.id }}');
+  const stickyContainer = document.querySelector('.faq_area.section-{{ section.id }}-padding');
+  const parentColumn = stickyElement?.closest('.col-lg-5');
+
+  if (!stickyElement || !stickyContainer || !parentColumn) {
+    console.warn("Sticky elements, containers, or parent column not found for section-{{ section.id }}.");
+    return;
+  }
+
+  const topOffset = 100;
+  let animationFrameId = null;
+
+  function calculateAndApplySticky() {
+    if (animationFrameId) cancelAnimationFrame(animationFrameId);
+
+    animationFrameId = requestAnimationFrame(() => {
+      const scrollY = window.scrollY || window.pageYOffset;
+      const stickyElementHeight = stickyElement.offsetHeight;
+      const parentColumnRect = parentColumn.getBoundingClientRect();
+      const containerRect = stickyContainer.getBoundingClientRect();
+
+      const stickyStartPoint = scrollY + parentColumnRect.top;
+      const stickyEndPoint = (scrollY + containerRect.bottom) - stickyElementHeight - topOffset;
+
+      // Only lock width (no left!)
+      stickyElement.style.width = parentColumnRect.width + 'px';
+
+      if (scrollY + topOffset >= stickyStartPoint && scrollY + topOffset < stickyEndPoint) {
+        // Stick normally
+        stickyElement.style.position = 'fixed';
+        stickyElement.style.top = topOffset + 'px';
+        stickyElement.style.transform = 'translateY(0)';
+      } else if (scrollY + topOffset >= stickyEndPoint) {
+        // Push down smoothly instead of snapping absolute
+        stickyElement.style.position = 'fixed';
+        stickyElement.style.top = topOffset + 'px';
+        stickyElement.style.transform = `translateY(${stickyEndPoint - (scrollY + topOffset)}px)`;
+      } else {
+        // Reset
+        stickyElement.style.position = '';
+        stickyElement.style.top = '';
+        stickyElement.style.width = '';
+        stickyElement.style.transform = '';
+      }
+      stickyElement.style.zIndex = '3';
+    });
+  }
+
+  window.updateStickyPosition = calculateAndApplySticky;
+
+  calculateAndApplySticky();
+  window.addEventListener('scroll', calculateAndApplySticky);
+  window.addEventListener('resize', calculateAndApplySticky);
+});
 </script>
+
 
 
 
@@ -714,4 +805,4 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   ]
 }
-{% endschema %}}
+{% endschema %}
